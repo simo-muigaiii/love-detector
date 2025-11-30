@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LoveSpeak: The Heart's Dialect</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="components/navbar.js"></script>
+    <script src="components/footer.js"></script>
+</head>
+<body class="bg-gradient-to-br from-pink-50 to-purple-50 min-h-screen">
+    <custom-navbar></custom-navbar>
+    
+    <main class="container mx-auto px-4 py-12">
+        <div class="max-w-3xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden">
+            <!-- Hero Section -->
+            <div class="bg-gradient-to-r from-pink-500 to-purple-600 p-8 text-center text-white">
+                <h1 class="text-4xl font-bold mb-4">Discover Your Love Language</h1>
+                <p class="text-xl mb-6">Take our quiz to understand how you give and receive love</p>
+                <button id="startQuiz" class="bg-white text-pink-600 font-bold py-3 px-8 rounded-full hover:bg-pink-100 transition duration-300">
+                    Start the Quiz <i data-feather="arrow-right" class="ml-2"></i>
+                </button>
+            </div>
+
+            <!-- Quiz Container -->
+            <div id="quizContainer" class="hidden p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <div class="text-gray-500" id="progressText">Question 1 of 30</div>
+                    <div class="w-full bg-gray-200 rounded-full h-2.5 ml-4">
+                        <div id="progressBar" class="bg-pink-500 h-2.5 rounded-full" style="width: 3.33%"></div>
+                    </div>
+                </div>
+
+                <div id="questionContainer" class="space-y-6">
+                    <!-- Questions will be injected here by JavaScript -->
+                </div>
+
+                <div class="flex justify-between mt-8">
+                    <button id="prevBtn" class="hidden bg-gray-200 text-gray-700 font-medium py-2 px-6 rounded-lg hover:bg-gray-300 transition">
+                        <i data-feather="arrow-left" class="mr-2"></i> Previous
+                    </button>
+                    <button id="nextBtn" class="ml-auto bg-pink-500 text-white font-medium py-2 px-6 rounded-lg hover:bg-pink-600 transition">
+                        Next <i data-feather="arrow-right" class="ml-2"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Results Container -->
+            <div id="resultsContainer" class="hidden p-8">
+                <h2 class="text-3xl font-bold text-center mb-8 text-purple-700">Your Love Language Results</h2>
+                
+                <div class="grid md:grid-cols-2 gap-8 mb-12">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4 text-gray-800">Primary Love Language</h3>
+                        <div id="primaryResult" class="bg-gradient-to-r from-pink-100 to-purple-100 p-6 rounded-xl shadow-sm">
+                            <!-- Primary result will be injected here -->
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4 text-gray-800">Secondary Languages</h3>
+                        <div id="secondaryResults" class="space-y-4">
+                            <!-- Secondary results will be injected here -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-8">
+                    <h3 class="text-xl font-semibold mb-4 text-gray-800">Detailed Breakdown</h3>
+                    <div id="chartContainer" class="h-64">
+                        <!-- Chart will be rendered here -->
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <button id="retakeQuiz" class="bg-pink-500 text-white font-medium py-3 px-8 rounded-lg hover:bg-pink-600 transition inline-flex items-center">
+                        <i data-feather="refresh-cw" class="mr-2"></i> Retake Quiz
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <custom-footer></custom-footer>
+
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        feather.replace();
+    </script>
+</body>
+</html>
